@@ -1,0 +1,45 @@
+<div class="landing-wrapper">
+  <div class="landing-card">
+    <div class="welcome-header">
+      <h1>Welcome, {{ userName }}!</h1>
+      <p class="email">{{ userEmail }}</p>
+      <p class="subtitle">Please select an application to continue</p>
+    </div>
+
+    <div class="options">
+      <label class="option-card" [class.selected]="selectedApp === 'market-connect'">
+        <input
+          type="radio"
+          name="appSelection"
+          value="market-connect"
+          [(ngModel)]="selectedApp"
+        />
+        <div class="option-content">
+          <span class="option-icon">📈</span>
+          <span class="option-label">Market Connect</span>
+        </div>
+      </label>
+
+      <label class="option-card" [class.selected]="selectedApp === 'admin-console-old'">
+        <input
+          type="radio"
+          name="appSelection"
+          value="admin-console-old"
+          [(ngModel)]="selectedApp"
+        />
+        <div class="option-content">
+          <span class="option-icon">🖥️</span>
+          <span class="option-label">Admin Console Old</span>
+        </div>
+      </label>
+    </div>
+
+    <button
+      class="btn-proceed"
+      [disabled]="!selectedApp"
+      (click)="navigate()"
+    >
+      Proceed →
+    </button>
+  </div>
+</div>

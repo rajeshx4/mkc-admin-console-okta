@@ -1,0 +1,58 @@
+<div class="dashboard-wrapper" *ngIf="!isLoading; else loading">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <button class="btn-back" (click)="goBack()">← Back</button>
+      <h1>📈 Market Connect</h1>
+    </div>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="user-card">
+      <div class="avatar">{{ user?.name?.charAt(0) || 'U' }}</div>
+      <div class="user-info">
+        <h2>{{ user?.name }}</h2>
+        <p class="user-email">{{ user?.email }}</p>
+      </div>
+    </div>
+
+    <div class="details-grid">
+      <div class="detail-card">
+        <span class="detail-label">User ID (Sub)</span>
+        <span class="detail-value">{{ user?.sub }}</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">Email</span>
+        <span class="detail-value">{{ user?.email }}</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">Email Verified</span>
+        <span class="detail-value">{{ user?.email_verified ? 'Yes ✅' : 'No ❌' }}</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">Full Name</span>
+        <span class="detail-value">{{ user?.name }}</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">Given Name</span>
+        <span class="detail-value">{{ user?.given_name || 'N/A' }}</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">Family Name</span>
+        <span class="detail-value">{{ user?.family_name || 'N/A' }}</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">Locale</span>
+        <span class="detail-value">{{ user?.locale || 'N/A' }}</span>
+      </div>
+      <div class="detail-card">
+        <span class="detail-label">Zone Info</span>
+        <span class="detail-value">{{ user?.zoneinfo || 'N/A' }}</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<ng-template #loading>
+  <div class="loading-screen">Loading user details...</div>
+</ng-template>
